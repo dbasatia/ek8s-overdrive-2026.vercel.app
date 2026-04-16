@@ -61,16 +61,16 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
       {/* Wheel container */}
       <div className="relative">
         {/* Pointer/indicator at top */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-10">
-          <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-accent" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 z-10">
+          <div className="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent border-t-accent" />
         </div>
 
         {/* Kubernetes-styled wheel */}
         <svg
           ref={wheelRef}
-          width="300"
-          height="300"
-          viewBox="0 0 300 300"
+          width="450"
+          height="450"
+          viewBox="0 0 450 450"
           className="drop-shadow-lg"
           style={{
             transform: `rotate(${rotation}deg)`,
@@ -79,10 +79,10 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
         >
           {/* Heptagon background (Kubernetes shape) */}
           <polygon
-            points={generateHeptagonPoints(150, 150, 145)}
+            points={generateHeptagonPoints(225, 225, 218)}
             fill="#326ce5"
             stroke="#2558c3"
-            strokeWidth="3"
+            strokeWidth="4"
           />
 
           {/* Wheel segments */}
@@ -92,16 +92,16 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
             const color = segmentColors[index % segmentColors.length];
             // Calculate position for horizontal text at center of segment
             const midAngle = startAngle + segmentAngle / 2;
-            const labelRadius = 80; // Distance from center
-            const labelPos = polarToCartesian(150, 150, labelRadius, midAngle);
+            const labelRadius = 130; // Distance from center
+            const labelPos = polarToCartesian(225, 225, labelRadius, midAngle);
 
             return (
               <g key={game.id}>
                 <path
-                  d={describeArc(150, 150, 120, startAngle, endAngle)}
+                  d={describeArc(225, 225, 180, startAngle, endAngle)}
                   fill={color}
                   stroke="#1a1a1a"
-                  strokeWidth="1"
+                  strokeWidth="2"
                   opacity="0.9"
                 />
                 {/* Game name label - horizontal text */}
@@ -109,35 +109,35 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
                   x={labelPos.x}
                   y={labelPos.y}
                   fill="white"
-                  fontSize="8"
+                  fontSize="12"
                   fontWeight="bold"
                   fontFamily="monospace"
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  style={{ textShadow: "0 1px 2px rgba(0,0,0,0.5)" }}
+                  style={{ textShadow: "0 1px 3px rgba(0,0,0,0.6)" }}
                 >
-                  {game.name.length > 12 ? game.name.slice(0, 11) + "…" : game.name}
+                  {game.name.length > 14 ? game.name.slice(0, 13) + "…" : game.name}
                 </text>
               </g>
             );
           })}
 
           {/* Center hub (helm wheel style) */}
-          <circle cx="150" cy="150" r="35" fill="#1a1a1a" stroke="#326ce5" strokeWidth="3" />
-          <circle cx="150" cy="150" r="25" fill="#326ce5" />
+          <circle cx="225" cy="225" r="55" fill="#1a1a1a" stroke="#326ce5" strokeWidth="4" />
+          <circle cx="225" cy="225" r="40" fill="#326ce5" />
           
           {/* Kubernetes helm spokes */}
           {[0, 51.4, 102.8, 154.3, 205.7, 257.1, 308.6].map((angle, i) => (
-            <g key={i} transform={`rotate(${angle}, 150, 150)`}>
+            <g key={i} transform={`rotate(${angle}, 225, 225)`}>
               {/* Spoke */}
-              <rect x="147" y="115" width="6" height="25" fill="white" rx="2" />
+              <rect x="221" y="170" width="8" height="40" fill="white" rx="3" />
               {/* Handle end */}
-              <circle cx="150" cy="110" r="6" fill="white" />
+              <circle cx="225" cy="162" r="9" fill="white" />
             </g>
           ))}
           
           {/* Center dot */}
-          <circle cx="150" cy="150" r="8" fill="white" />
+          <circle cx="225" cy="225" r="12" fill="white" />
         </svg>
       </div>
 
