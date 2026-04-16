@@ -43,13 +43,16 @@ export function Hero() {
   }, []);
 
   return (
-    <header className="relative min-h-[60vh] flex items-center overflow-hidden">
-      {/* Pixel art decoration - left side */}
-      <div className="absolute left-0 top-0 h-full">
+    <header className="relative min-h-[60vh] flex flex-col md:flex-row md:items-center overflow-hidden">
+      {/* Pixel art decoration - top strip on mobile, left side on desktop */}
+      <div className="block md:hidden w-full h-10 flex-shrink-0">
+        <PixelArtDecoration horizontal />
+      </div>
+      <div className="hidden md:block absolute left-0 top-0 h-full">
         <PixelArtDecoration />
       </div>
 
-      <div className="container mx-auto px-6 lg:px-12 py-16 relative z-10">
+      <div className="container mx-auto px-6 lg:px-12 py-10 md:py-16 relative z-10">
         <div className="max-w-3xl">
           {/* EK8S Logo placeholder - using text for now */}
           <div className="flex items-center gap-3 mb-6">
@@ -65,7 +68,7 @@ export function Hero() {
           <h1 className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 leading-tight text-balance">
             <span className="text-accent">Enterprise Kubernetes</span>
             <br />
-            Team Offsite 2026
+            Offsite Workshop 2026
           </h1>
 
           {/* Subtitle */}

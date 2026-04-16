@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'EK8S Overdrive | Team Offsite 2026',
-  description: 'Enterprise Kubernetes Team Offsite - Seattle, April 20-23, 2026',
+  title: 'EK8S Overdrive | Offsite Workshop 2026',
+  description: 'Enterprise Kubernetes Offsite Workshop - Seattle, April 20-23, 2026',
   generator: 'v0.app',
   icons: {
     icon: [

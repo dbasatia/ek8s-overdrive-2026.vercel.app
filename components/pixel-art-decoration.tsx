@@ -1,37 +1,55 @@
 "use client";
 
+const COLORS = [
+  "#326ce5", // Kubernetes blue
+  "#22c55e", // Green
+  "#f59e0b", // Yellow/Orange
+  "#ef4444", // Red
+  "#06b6d4", // Cyan
+  "#ec4899", // Pink
+];
+
 // Microsoft Build inspired pixel art vertical bars decoration
-export function PixelArtDecoration() {
-  const colors = [
-    "#326ce5", // Kubernetes blue
-    "#22c55e", // Green
-    "#f59e0b", // Yellow/Orange
-    "#ef4444", // Red
-    "#06b6d4", // Cyan
-    "#ec4899", // Pink
-  ];
+export function PixelArtDecoration({ horizontal = false }: { horizontal?: boolean }) {
+  if (horizontal) {
+    // Thin horizontal bar strip for mobile — rows of color segments
+    return (
+      <div className="flex h-full w-full gap-px">
+        <div className="flex-1" style={{ backgroundColor: COLORS[3] }} />
+        <div className="flex-1" style={{ backgroundColor: COLORS[2] }} />
+        <div className="flex-[2]" style={{ backgroundColor: COLORS[1] }} />
+        <div className="flex-1" style={{ backgroundColor: COLORS[0] }} />
+        <div className="flex-[3]" style={{ backgroundColor: COLORS[4] }} />
+        <div className="flex-1" style={{ backgroundColor: COLORS[5] }} />
+        <div className="flex-[2]" style={{ backgroundColor: COLORS[2] }} />
+        <div className="flex-1" style={{ backgroundColor: COLORS[0] }} />
+        <div className="flex-[2]" style={{ backgroundColor: COLORS[3] }} />
+        <div className="flex-1" style={{ backgroundColor: COLORS[1] }} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex gap-1 h-full pl-4 md:pl-8 pt-16">
       {/* Column 1 */}
       <div className="flex flex-col gap-1">
-        <div className="w-2 h-16 md:w-3 md:h-24" style={{ backgroundColor: colors[3] }} />
-        <div className="w-2 h-12 md:w-3 md:h-16" style={{ backgroundColor: colors[2] }} />
-        <div className="w-2 h-20 md:w-3 md:h-32" style={{ backgroundColor: colors[1] }} />
-        <div className="w-2 h-8 md:w-3 md:h-12" style={{ backgroundColor: colors[4] }} />
+        <div className="w-2 h-16 md:w-3 md:h-24" style={{ backgroundColor: COLORS[3] }} />
+        <div className="w-2 h-12 md:w-3 md:h-16" style={{ backgroundColor: COLORS[2] }} />
+        <div className="w-2 h-20 md:w-3 md:h-32" style={{ backgroundColor: COLORS[1] }} />
+        <div className="w-2 h-8 md:w-3 md:h-12" style={{ backgroundColor: COLORS[4] }} />
       </div>
       {/* Column 2 */}
       <div className="flex flex-col gap-1 pt-8">
-        <div className="w-2 h-8 md:w-3 md:h-12" style={{ backgroundColor: colors[2] }} />
-        <div className="w-2 h-24 md:w-3 md:h-40" style={{ backgroundColor: colors[0] }} />
-        <div className="w-2 h-12 md:w-3 md:h-20" style={{ backgroundColor: colors[1] }} />
+        <div className="w-2 h-8 md:w-3 md:h-12" style={{ backgroundColor: COLORS[2] }} />
+        <div className="w-2 h-24 md:w-3 md:h-40" style={{ backgroundColor: COLORS[0] }} />
+        <div className="w-2 h-12 md:w-3 md:h-20" style={{ backgroundColor: COLORS[1] }} />
       </div>
       {/* Column 3 */}
       <div className="flex flex-col gap-1 pt-4">
-        <div className="w-2 h-6 md:w-3 md:h-8" style={{ backgroundColor: colors[4] }} />
-        <div className="w-2 h-16 md:w-3 md:h-24" style={{ backgroundColor: colors[5] }} />
-        <div className="w-2 h-10 md:w-3 md:h-16" style={{ backgroundColor: colors[0] }} />
-        <div className="w-2 h-14 md:w-3 md:h-20" style={{ backgroundColor: colors[2] }} />
+        <div className="w-2 h-6 md:w-3 md:h-8" style={{ backgroundColor: COLORS[4] }} />
+        <div className="w-2 h-16 md:w-3 md:h-24" style={{ backgroundColor: COLORS[5] }} />
+        <div className="w-2 h-10 md:w-3 md:h-16" style={{ backgroundColor: COLORS[0] }} />
+        <div className="w-2 h-14 md:w-3 md:h-20" style={{ backgroundColor: COLORS[2] }} />
       </div>
       {/* Dotted pattern */}
       <div className="flex flex-col gap-3 pl-3 pt-12 opacity-30">
