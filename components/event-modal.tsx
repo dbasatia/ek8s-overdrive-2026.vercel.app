@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { X, Calendar, Clock, MapPin, Users } from "lucide-react";
-import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { X, Calendar, Clock, MapPin, Users, FileText, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EVENT_TYPE_CONFIG, type ScheduleEvent, DAYS, getEventsForDay } from "@/lib/schedule-data";
 import { CurrentTimeIndicator } from "./current-time-indicator";
@@ -154,6 +154,34 @@ export function EventModal({ event, isOpen, onClose }: EventModalProps) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Talk Material link */}
+          {event.materialUrl && (
+            <div className="mb-6">
+              <Link
+                href={event.materialUrl}
+                className="group flex items-center justify-between gap-3 p-4 rounded-lg border border-border bg-secondary/30 hover:bg-secondary/60 hover:border-accent transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-md flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: `${typeConfig.color}20` }}
+                  >
+                    <FileText className="w-5 h-5" style={{ color: typeConfig.color }} />
+                  </div>
+                  <div>
+                    <div className="font-mono text-xs text-muted-foreground mb-0.5">
+                      // TALK MATERIAL
+                    </div>
+                    <div className="font-semibold text-foreground">
+                      {event.materialLabel ?? "View presentation"}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all flex-shrink-0" />
+              </Link>
             </div>
           )}
 

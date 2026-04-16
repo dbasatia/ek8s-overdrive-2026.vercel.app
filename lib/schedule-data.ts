@@ -21,6 +21,8 @@ export interface ScheduleEvent {
   location: string;
   type: EventType;
   bullets?: string[];
+  materialUrl?: string;
+  materialLabel?: string;
 }
 
 export interface DayInfo {
@@ -442,6 +444,8 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
     endTime: "2:30 PM",
     location: "US-Seattle-9F-Puget Sound",
     type: "leadership",
+    materialUrl: "/talks/iac-operations",
+    materialLabel: "IaC/Operations Presentation",
   },
   {
     id: "d3-iac",
@@ -461,6 +465,8 @@ export const SCHEDULE_EVENTS: ScheduleEvent[] = [
       "Cleaner abstractions",
       "Example: onboarding with secops",
     ],
+    materialUrl: "/talks/iac-operations",
+    materialLabel: "IaC/Operations Presentation",
   },
   {
     id: "d3-onboarding",
