@@ -59,18 +59,18 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
       </div>
 
       {/* Wheel container */}
-      <div className="relative w-[450px] h-[450px]">
+      <div className="relative w-[500px] h-[500px] max-w-full">
         {/* Pointer/indicator at top */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 z-20">
-          <div className="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent border-t-accent" />
+          <div className="w-0 h-0 border-l-[18px] border-r-[18px] border-t-[30px] border-l-transparent border-r-transparent border-t-accent" />
         </div>
 
-        {/* Rotating wheel (segments only, no text) */}
+        {/* Rotating wheel with segments AND labels */}
         <svg
           ref={wheelRef}
-          width="450"
-          height="450"
-          viewBox="0 0 450 450"
+          width="500"
+          height="500"
+          viewBox="0 0 500 500"
           className="drop-shadow-lg absolute inset-0"
           style={{
             transform: `rotate(${rotation}deg)`,
@@ -79,13 +79,13 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
         >
           {/* Heptagon background (Kubernetes shape) */}
           <polygon
-            points={generateHeptagonPoints(225, 225, 218)}
+            points={generateHeptagonPoints(250, 250, 240)}
             fill="#326ce5"
             stroke="#2558c3"
             strokeWidth="4"
           />
 
-          {/* Wheel segments - no text here */}
+          {/* Wheel segments */}
           {games.map((game, index) => {
             const startAngle = index * segmentAngle - 90;
             const endAngle = startAngle + segmentAngle;
@@ -94,45 +94,21 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
             return (
               <path
                 key={game.id}
-                d={describeArc(225, 225, 180, startAngle, endAngle)}
+                d={describeArc(250, 250, 200, startAngle, endAngle)}
                 fill={color}
                 stroke="#1a1a1a"
                 strokeWidth="2"
-                opacity="0.9"
+                opacity="0.95"
               />
             );
           })}
 
-          {/* Center hub (helm wheel style) */}
-          <circle cx="225" cy="225" r="55" fill="#1a1a1a" stroke="#326ce5" strokeWidth="4" />
-          <circle cx="225" cy="225" r="40" fill="#326ce5" />
-          
-          {/* Kubernetes helm spokes */}
-          {[0, 51.4, 102.8, 154.3, 205.7, 257.1, 308.6].map((angle, i) => (
-            <g key={i} transform={`rotate(${angle}, 225, 225)`}>
-              {/* Spoke */}
-              <rect x="221" y="170" width="8" height="40" fill="white" rx="3" />
-              {/* Handle end */}
-              <circle cx="225" cy="162" r="9" fill="white" />
-            </g>
-          ))}
-          
-          {/* Center dot */}
-          <circle cx="225" cy="225" r="12" fill="white" />
-        </svg>
-
-        {/* Static text labels overlay - does NOT rotate */}
-        <svg
-          width="450"
-          height="450"
-          viewBox="0 0 450 450"
-          className="absolute inset-0 pointer-events-none z-10"
-        >
+          {/* Game labels - horizontal, counter-rotated to stay upright while wheel spins */}
           {games.map((game, index) => {
             const startAngle = index * segmentAngle - 90;
             const midAngle = startAngle + segmentAngle / 2;
-            const labelRadius = 130;
-            const labelPos = polarToCartesian(225, 225, labelRadius, midAngle);
+            const labelRadius = 135;
+            const labelPos = polarToCartesian(250, 250, labelRadius, midAngle);
 
             return (
               <text
@@ -145,12 +121,36 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
                 fontFamily="monospace"
                 textAnchor="middle"
                 dominantBaseline="middle"
-                style={{ textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}
+                style={{
+                  transformOrigin: `${labelPos.x}px ${labelPos.y}px`,
+                  transform: `rotate(${-rotation}deg)`,
+                  transition: isSpinning 
+                    ? "transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99)" 
+                    : "none",
+                  textShadow: "0 1px 3px rgba(0,0,0,0.8)",
+                }}
               >
-                {game.name.length > 12 ? game.name.slice(0, 11) + "…" : game.name}
+                {game.name.length > 13 ? game.name.slice(0, 12) + "…" : game.name}
               </text>
             );
           })}
+
+          {/* Center hub (helm wheel style) */}
+          <circle cx="250" cy="250" r="60" fill="#1a1a1a" stroke="#326ce5" strokeWidth="4" />
+          <circle cx="250" cy="250" r="44" fill="#326ce5" />
+          
+          {/* Kubernetes helm spokes */}
+          {[0, 51.4, 102.8, 154.3, 205.7, 257.1, 308.6].map((angle, i) => (
+            <g key={i} transform={`rotate(${angle}, 250, 250)`}>
+              {/* Spoke */}
+              <rect x="246" y="190" width="8" height="42" fill="white" rx="3" />
+              {/* Handle end */}
+              <circle cx="250" cy="182" r="10" fill="white" />
+            </g>
+          ))}
+          
+          {/* Center dot */}
+          <circle cx="250" cy="250" r="13" fill="white" />
         </svg>
       </div>
 
