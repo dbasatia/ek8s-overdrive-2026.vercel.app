@@ -90,6 +90,10 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
             const startAngle = index * segmentAngle - 90;
             const endAngle = startAngle + segmentAngle;
             const color = segmentColors[index % segmentColors.length];
+            // Calculate position for horizontal text at center of segment
+            const midAngle = startAngle + segmentAngle / 2;
+            const labelRadius = 80; // Distance from center
+            const labelPos = polarToCartesian(150, 150, labelRadius, midAngle);
 
             return (
               <g key={game.id}>
@@ -100,19 +104,19 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
                   strokeWidth="1"
                   opacity="0.9"
                 />
-                {/* Game name label */}
+                {/* Game name label - horizontal text */}
                 <text
-                  x="150"
-                  y="150"
+                  x={labelPos.x}
+                  y={labelPos.y}
                   fill="white"
-                  fontSize="9"
+                  fontSize="8"
                   fontWeight="bold"
                   fontFamily="monospace"
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  transform={`rotate(${startAngle + segmentAngle / 2 + 90}, 150, 150) translate(0, -80)`}
+                  style={{ textShadow: "0 1px 2px rgba(0,0,0,0.5)" }}
                 >
-                  {game.name.length > 10 ? game.name.slice(0, 9) + "…" : game.name}
+                  {game.name.length > 12 ? game.name.slice(0, 11) + "…" : game.name}
                 </text>
               </g>
             );
