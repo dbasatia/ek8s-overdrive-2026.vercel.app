@@ -99,6 +99,15 @@ export function Hero() {
           </p>
         </div>
       </div>
+
+      {/* Tagline */}
+      <div className="absolute bottom-8 right-8 lg:right-12 max-w-md hidden md:block">
+        <blockquote className="border-l-2 border-accent pl-4">
+          <p className="text-muted-foreground text-sm italic leading-relaxed">
+            {'"AI maturity is reached when you breathe AI into how you reason, decide, and act—when it becomes your first instinct, not your last step."'}
+          </p>
+        </blockquote>
+      </div>
     </header>
   );
 }
