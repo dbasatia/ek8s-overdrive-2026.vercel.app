@@ -59,19 +59,19 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
       </div>
 
       {/* Wheel container */}
-      <div className="relative">
+      <div className="relative w-[500px] h-[500px] max-w-full">
         {/* Pointer/indicator at top */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-10">
-          <div className="w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-accent" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 z-20">
+          <div className="w-0 h-0 border-l-[18px] border-r-[18px] border-t-[30px] border-l-transparent border-r-transparent border-t-accent" />
         </div>
 
-        {/* Kubernetes-styled wheel */}
+        {/* Rotating wheel with segments AND labels */}
         <svg
           ref={wheelRef}
-          width="300"
-          height="300"
-          viewBox="0 0 300 300"
-          className="drop-shadow-lg"
+          width="500"
+          height="500"
+          viewBox="0 0 500 500"
+          className="drop-shadow-lg absolute inset-0"
           style={{
             transform: `rotate(${rotation}deg)`,
             transition: isSpinning ? "transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99)" : "none",
@@ -79,10 +79,10 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
         >
           {/* Heptagon background (Kubernetes shape) */}
           <polygon
-            points={generateHeptagonPoints(150, 150, 145)}
+            points={generateHeptagonPoints(250, 250, 240)}
             fill="#326ce5"
             stroke="#2558c3"
-            strokeWidth="3"
+            strokeWidth="4"
           />
 
           {/* Wheel segments */}
@@ -92,48 +92,65 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
             const color = segmentColors[index % segmentColors.length];
 
             return (
-              <g key={game.id}>
-                <path
-                  d={describeArc(150, 150, 120, startAngle, endAngle)}
-                  fill={color}
-                  stroke="#1a1a1a"
-                  strokeWidth="1"
-                  opacity="0.9"
-                />
-                {/* Game name label */}
-                <text
-                  x="150"
-                  y="150"
-                  fill="white"
-                  fontSize="9"
-                  fontWeight="bold"
-                  fontFamily="monospace"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  transform={`rotate(${startAngle + segmentAngle / 2 + 90}, 150, 150) translate(0, -80)`}
-                >
-                  {game.name.length > 10 ? game.name.slice(0, 9) + "…" : game.name}
-                </text>
-              </g>
+              <path
+                key={game.id}
+                d={describeArc(250, 250, 200, startAngle, endAngle)}
+                fill={color}
+                stroke="#1a1a1a"
+                strokeWidth="2"
+                opacity="0.95"
+              />
+            );
+          })}
+
+          {/* Game labels - horizontal, counter-rotated to stay upright while wheel spins */}
+          {games.map((game, index) => {
+            const startAngle = index * segmentAngle - 90;
+            const midAngle = startAngle + segmentAngle / 2;
+            const labelRadius = 135;
+            const labelPos = polarToCartesian(250, 250, labelRadius, midAngle);
+
+            return (
+              <text
+                key={game.id}
+                x={labelPos.x}
+                y={labelPos.y}
+                fill="white"
+                fontSize="13"
+                fontWeight="bold"
+                fontFamily="monospace"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                style={{
+                  transformOrigin: `${labelPos.x}px ${labelPos.y}px`,
+                  transform: `rotate(${-rotation}deg)`,
+                  transition: isSpinning 
+                    ? "transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99)" 
+                    : "none",
+                  textShadow: "0 1px 3px rgba(0,0,0,0.8)",
+                }}
+              >
+                {game.name.length > 13 ? game.name.slice(0, 12) + "…" : game.name}
+              </text>
             );
           })}
 
           {/* Center hub (helm wheel style) */}
-          <circle cx="150" cy="150" r="35" fill="#1a1a1a" stroke="#326ce5" strokeWidth="3" />
-          <circle cx="150" cy="150" r="25" fill="#326ce5" />
+          <circle cx="250" cy="250" r="60" fill="#1a1a1a" stroke="#326ce5" strokeWidth="4" />
+          <circle cx="250" cy="250" r="44" fill="#326ce5" />
           
           {/* Kubernetes helm spokes */}
           {[0, 51.4, 102.8, 154.3, 205.7, 257.1, 308.6].map((angle, i) => (
-            <g key={i} transform={`rotate(${angle}, 150, 150)`}>
+            <g key={i} transform={`rotate(${angle}, 250, 250)`}>
               {/* Spoke */}
-              <rect x="147" y="115" width="6" height="25" fill="white" rx="2" />
+              <rect x="246" y="190" width="8" height="42" fill="white" rx="3" />
               {/* Handle end */}
-              <circle cx="150" cy="110" r="6" fill="white" />
+              <circle cx="250" cy="182" r="10" fill="white" />
             </g>
           ))}
           
           {/* Center dot */}
-          <circle cx="150" cy="150" r="8" fill="white" />
+          <circle cx="250" cy="250" r="13" fill="white" />
         </svg>
       </div>
 
