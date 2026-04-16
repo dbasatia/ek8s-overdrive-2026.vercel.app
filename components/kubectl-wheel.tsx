@@ -59,19 +59,19 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
       </div>
 
       {/* Wheel container */}
-      <div className="relative">
+      <div className="relative w-[450px] h-[450px]">
         {/* Pointer/indicator at top */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 z-10">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-3 z-20">
           <div className="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent border-t-accent" />
         </div>
 
-        {/* Kubernetes-styled wheel */}
+        {/* Rotating wheel (segments only, no text) */}
         <svg
           ref={wheelRef}
           width="450"
           height="450"
           viewBox="0 0 450 450"
-          className="drop-shadow-lg"
+          className="drop-shadow-lg absolute inset-0"
           style={{
             transform: `rotate(${rotation}deg)`,
             transition: isSpinning ? "transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99)" : "none",
@@ -85,40 +85,21 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
             strokeWidth="4"
           />
 
-          {/* Wheel segments */}
+          {/* Wheel segments - no text here */}
           {games.map((game, index) => {
             const startAngle = index * segmentAngle - 90;
             const endAngle = startAngle + segmentAngle;
             const color = segmentColors[index % segmentColors.length];
-            // Calculate position for horizontal text at center of segment
-            const midAngle = startAngle + segmentAngle / 2;
-            const labelRadius = 130; // Distance from center
-            const labelPos = polarToCartesian(225, 225, labelRadius, midAngle);
 
             return (
-              <g key={game.id}>
-                <path
-                  d={describeArc(225, 225, 180, startAngle, endAngle)}
-                  fill={color}
-                  stroke="#1a1a1a"
-                  strokeWidth="2"
-                  opacity="0.9"
-                />
-                {/* Game name label - horizontal text */}
-                <text
-                  x={labelPos.x}
-                  y={labelPos.y}
-                  fill="white"
-                  fontSize="12"
-                  fontWeight="bold"
-                  fontFamily="monospace"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  style={{ textShadow: "0 1px 3px rgba(0,0,0,0.6)" }}
-                >
-                  {game.name.length > 14 ? game.name.slice(0, 13) + "…" : game.name}
-                </text>
-              </g>
+              <path
+                key={game.id}
+                d={describeArc(225, 225, 180, startAngle, endAngle)}
+                fill={color}
+                stroke="#1a1a1a"
+                strokeWidth="2"
+                opacity="0.9"
+              />
             );
           })}
 
@@ -138,6 +119,38 @@ export function KubectlWheel({ onSelect }: KubectlWheelProps) {
           
           {/* Center dot */}
           <circle cx="225" cy="225" r="12" fill="white" />
+        </svg>
+
+        {/* Static text labels overlay - does NOT rotate */}
+        <svg
+          width="450"
+          height="450"
+          viewBox="0 0 450 450"
+          className="absolute inset-0 pointer-events-none z-10"
+        >
+          {games.map((game, index) => {
+            const startAngle = index * segmentAngle - 90;
+            const midAngle = startAngle + segmentAngle / 2;
+            const labelRadius = 130;
+            const labelPos = polarToCartesian(225, 225, labelRadius, midAngle);
+
+            return (
+              <text
+                key={game.id}
+                x={labelPos.x}
+                y={labelPos.y}
+                fill="white"
+                fontSize="13"
+                fontWeight="bold"
+                fontFamily="monospace"
+                textAnchor="middle"
+                dominantBaseline="middle"
+                style={{ textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}
+              >
+                {game.name.length > 12 ? game.name.slice(0, 11) + "…" : game.name}
+              </text>
+            );
+          })}
         </svg>
       </div>
 
